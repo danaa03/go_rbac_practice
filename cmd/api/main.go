@@ -5,13 +5,21 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/danaa03/go_rbac_practice/internal/config"
+	"github.com/danaa03/go_rbac_practice/internal/db"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/joho/godotenv"
 )
 
 func main() {
-	r := chi.NewRouter()
 
+	_ = godotenv.Load()
+	cfg := config.Load()
+	database := db.Connect(cfg.DatabaseURL)
+	defer database.Close()
+
+	r := chi.NewRouter()
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 
